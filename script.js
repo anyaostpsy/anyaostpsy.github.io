@@ -27,7 +27,7 @@ courses.push({ru:'Стажировка по нейропсихологии',en:'
 const resources = []; // Add PDF resources here when available.
 function setLanguage(lang){
  const d=lang==='en'?en:ru; document.documentElement.lang=lang; document.title=d.title;
- document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=d[el.dataset.i]||''});
+ document.querySelectorAll('[data-i]').forEach(el=>{if(Object.prototype.hasOwnProperty.call(d,el.dataset.i)) el.textContent=d[el.dataset.i]});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  const tl=document.getElementById('topics');tl.replaceChildren();topics[lang].forEach(t=>{const el=document.createElement('div');el.className='topic';el.textContent=t;tl.append(el)});document.getElementById('portrait').alt=d.fullName;
  const cl=document.getElementById('courses');cl.replaceChildren();courses.forEach(c=>{const row=document.createElement('div');row.className='course';const title=document.createElement('span');title.textContent=c[lang];row.append(title);if(c.status){const tag=document.createElement('span');tag.className='tag';tag.textContent=c.status[lang];row.append(tag)}cl.append(row)});
